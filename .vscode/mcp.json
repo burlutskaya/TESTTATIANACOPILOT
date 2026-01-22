@@ -1,0 +1,29 @@
+{
+	"servers": {
+		"playwright": {
+			"command": "npx",
+			"args": [
+				"@playwright/mcp@latest"
+			],
+			"type": "stdio"
+		},
+		"github": {
+			"command": "npx",
+			"args": [
+				"@modelcontextprotocol/server-github"
+			],
+			"type": "stdio",
+			"env": {
+				"GITHUB_PERSONAL_ACCESS_TOKEN": "${input:githubToken}"
+			}
+		}
+	},
+	"inputs": [
+		{
+			"id": "githubToken",
+			"type": "promptString",
+			"password": true,
+			"description": "GitHub Personal Access Token"
+		}
+	]
+}
